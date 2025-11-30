@@ -1,0 +1,46 @@
+# テストURL集
+# このファイルのURLをコピー&選択して、右クリックメニューから「URLをChromeプロファイルで開く」をテストできます
+
+## 一般的なサイト
+https://www.google.com
+https://www.youtube.com
+https://github.com
+https://www.wikipedia.org
+
+## 開発関連
+https://developer.mozilla.org
+https://stackoverflow.com
+https://www.npmjs.com
+https://www.docker.com
+
+## 特殊なURL（テスト用）
+https://example.com
+https://localhost:3000
+https://127.0.0.1:8080
+http://192.168.1.1
+
+## クエリパラメータ付き
+https://www.google.com/search?q=macos+automator
+https://github.com/search?q=chrome+profile&type=repositories
+
+## フラグメント付き
+https://developer.mozilla.org/en-US/docs/Web/JavaScript#syntax
+https://github.com/anthropics/claude-code#installation
+
+## 日本語URL
+https://ja.wikipedia.org/wiki/メインページ
+https://www.yahoo.co.jp
+
+## ポート番号付き
+https://localhost:8443/admin
+http://example.com:8080/api/v1/users
+
+## 長いURL
+https://www.google.com/search?q=how+to+create+automator+quick+action+on+macos+to+open+urls+in+specific+chrome+profile&oq=how+to+create+automator+quick+action
+
+## 使い方
+1. このファイルをテキストエディタで開く
+2. テストしたいURLをマウスでハイライト（選択）
+3. 右クリック → 「サービス」→ 「URLをChromeプロファイルで開く」
+4. プロファイルを選択
+5. 選択したプロファイルでChromeが起動し、URLが開かれることを確認

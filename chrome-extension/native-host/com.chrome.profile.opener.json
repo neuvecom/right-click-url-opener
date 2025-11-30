@@ -1,0 +1,9 @@
+{
+  "name": "com.chrome.profile.opener",
+  "description": "Chrome Profile Opener Native Messaging Host",
+  "path": "/Users/yoshiharusato/MyProducts/WEB/Service/right-clicl-url-opener/chrome-extension/native-host/chrome-profile-opener.py",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://EXTENSION_ID_HERE/"
+  ]
+}

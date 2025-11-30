@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chrome Profile Opener - Settings</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+
+    .container {
+      background: white;
+      border-radius: 8px;
+      padding: 32px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-size: 24px;
+      margin: 0 0 24px 0;
+      color: #202124;
+    }
+
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #5f6368;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .profile-card {
+      padding: 16px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      border: 2px solid #e8eaed;
+    }
+
+    .profile-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .profile-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .profile-info {
+      flex: 1;
+    }
+
+    .profile-name {
+      font-weight: 600;
+      color: #202124;
+    }
+
+    .profile-id {
+      font-size: 12px;
+      color: #5f6368;
+      margin-top: 2px;
+    }
+
+    .button {
+      padding: 10px 24px;
+      background: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .button:hover {
+      background: #1557b0;
+    }
+
+    .button-secondary {
+      background: white;
+      color: #5f6368;
+      border: 1px solid #dadce0;
+    }
+
+    .button-secondary:hover {
+      background: #f8f9fa;
+      border-color: #5f6368;
+    }
+
+    .status {
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+
+    .status.success {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .status.error {
+      background: #ffebee;
+      color: #c62828;
+    }
+
+    .info-box {
+      background: #e8f4fd;
+      border-left: 4px solid #1a73e8;
+      padding: 16px;
+      border-radius: 4px;
+      margin: 16px 0;
+    }
+
+    .info-box-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #1a73e8;
+    }
+
+    .info-box-content {
+      font-size: 14px;
+      color: #5f6368;
+      line-height: 1.6;
+    }
+
+    .code {
+      background: #f5f5f5;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Monaco', 'Menlo', monospace;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚙️ Chrome Profile Opener Settings</h1>
+
+    <div class="section">
+      <div class="section-title">Detected Chrome Profiles</div>
+      <div id="profileGrid" class="profile-grid"></div>
+      <button class="button" id="reloadBtn" style="margin-top: 16px;">🔄 Reload Profiles</button>
+      <div id="status" style="display: none;"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Native Messaging Host Status</div>
+      <div class="info-box">
+        <div class="info-box-title">📡 Connection Status</div>
+        <div class="info-box-content" id="hostStatus">Checking...</div>
+      </div>
+      <button class="button button-secondary" id="testConnectionBtn">🔍 Test Connection</button>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Installation</div>
+      <div class="info-box">
+        <div class="info-box-title">💡 Setup Instructions</div>
+        <div class="info-box-content">
+          <ol style="margin: 8px 0; padding-left: 20px;">
+            <li>Run the installation script: <span class="code">./native-host/install.sh</span></li>
+            <li>Enter your extension ID when prompted</li>
+            <li>Restart Chrome</li>
+            <li>Reload this extension</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
